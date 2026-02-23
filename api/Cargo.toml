@@ -1,0 +1,25 @@
+[package]
+name = "api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+# 비동기 런타임
+tokio.workspace = true
+
+# P2P 네트워킹
+libp2p.workspace = true
+futures.workspace = true
+
+# 로깅
+tracing.workspace = true
+
+# 직렬화
+serde.workspace = true
+serde_json.workspace = true
+bincode.workspace = true
+
+# 암호화
+rand.workspace = true
+hex.workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "torrent-chat-server"
+path = "src/main.rs"
+
+[dependencies]
+# 내부 의존성
+api = { path = "../api" }
+
+# 비동기 런타임
+tokio.workspace = true
+futures-util.workspace = true
+
+# 웹 프레임워크
+axum.workspace = true
+
+# 로깅
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# 직렬화
+serde.workspace = true
+serde_json.workspace = true

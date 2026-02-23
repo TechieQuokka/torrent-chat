@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = [
+    "api",
+    "server",
+    "cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["seung"]
+
+[workspace.dependencies]
+# 비동기 런타임
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+
+# 웹 프레임워크
+axum = { version = "0.8", features = ["ws"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+tokio-tungstenite = "0.26"
+reqwest = { version = "0.12", features = ["json"] }
+dirs = "5"
+
+# P2P 네트워킹
+libp2p = { version = "0.56", features = ["tcp", "tokio", "noise", "yamux", "request-response", "json", "macros"] }
+futures = "0.3"
+
+# 로깅
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# 직렬화
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bincode = "1"
+
+# 암호화
+rand = "0.10"
+hex = "0.4"
