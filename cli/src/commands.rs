@@ -7,6 +7,18 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 use tracing::{error, info};
 
+/// 8자리 랜덤 영숫자 해시 생성
+fn generate_hash() -> String {
+    use rand::RngExt;
+    use rand::distr::Alphanumeric;
+
+    rand::rng()
+        .sample_iter(&Alphanumeric)
+        .take(8)
+        .map(char::from)
+        .collect()
+}
+
 /// 초대 파일 생성 요청
 #[derive(Debug, Serialize, Deserialize)]
 struct InviteRequest {
@@ -194,8 +206,8 @@ pub async fn create_invite(server_addr: SocketAddr) -> Result<(), String> {
         .await
         .map_err(|e| format!("Failed to parse response: {}", e))?;
 
-    // 파일로 저장
-    let filename = format!("invite_{:03}.ryu", 1); // TODO: 카운터
+    // 파일로 저장 (8자리 랜덤 해시 사용)
+    let filename = format!("invite-{}.ryu", generate_hash());
     fs::write(&filename, &invite_resp.invite_data)
         .map_err(|e| format!("Failed to write invite file: {}", e))?;
 

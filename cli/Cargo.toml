@@ -30,3 +30,6 @@ tracing-subscriber.workspace = true
 # 직렬화
 serde.workspace = true
 serde_json.workspace = true
+
+# 암호화
+rand.workspace = true
